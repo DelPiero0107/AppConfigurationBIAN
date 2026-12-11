@@ -1,0 +1,47 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  # Pega aqui el Invoke URL de API Gateway (sin / al final)
+  API_URL: "https://TU-API-ID.execute-api.us-east-1.amazonaws.com/prod"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+
+      - name: Generar proyecto Android
+        run: |
+          mkdir proyecto && cd proyecto
+          echo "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" | base64 -d | tar xz
+          sed -i "s#https://TU-API-ID.execute-api.us-east-1.amazonaws.com/prod#${API_URL}#" app/src/main/java/pe/edu/urp/configurationbian/ApiConfig.kt
+          grep BASE_URL app/src/main/java/pe/edu/urp/configurationbian/ApiConfig.kt
+
+      - name: Compilar APK
+        working-directory: proyecto
+        run: |
+          gradle assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../ConfigurationBIAN-BrandoVega.apk
+
+      - name: Publicar APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0-build${{ github.run_number }}
+          name: APK Configuration BIAN - build ${{ github.run_number }}
+          files: ConfigurationBIAN-BrandoVega.apk
